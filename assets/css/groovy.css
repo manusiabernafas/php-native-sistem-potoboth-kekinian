@@ -1,0 +1,187 @@
+.groovy-public {
+    --gold: #f7c627;
+    --cream: #f5f1e6;
+    --ink: #121212;
+    --mint: #8fd3c3;
+    --orange: #f06e26;
+    --ui: "Space Grotesk", "Outfit", system-ui, sans-serif;
+    --display: "Shrikhand", Georgia, serif;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: var(--ui);
+}
+.groovy-public :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.groovy-public [hidden] { display: none !important; }
+.groovy-public .bg-grid-overlay, .groovy-public .scanline { display: none; }
+
+.groovy-site { max-width: 1470px; padding: 0 clamp(14px, 4vw, 58px) 36px; margin: 0 auto; }
+.groovy-nav {
+    min-height: 70px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+}
+.groovy-logo { display: flex; align-items: center; gap: 9px; font: 400 27px/1 var(--display); color: var(--ink); }
+.groovy-logo span { width: 25px; height: 18px; border: 2px solid var(--ink); border-radius: 5px; display: grid; place-items: center; transform: rotate(-8deg); }
+.groovy-logo span::before { content: ""; width: 8px; height: 8px; border: 2px solid var(--ink); border-radius: 50%; }
+.groovy-nav nav, .groovy-actions { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.groovy-nav nav a { font-weight: 700; font-size: 14px; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.groovy-nav nav a:hover, .groovy-google:hover { text-decoration: underline; }
+.groovy-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    border: 2px solid var(--ink); border-radius: 999px; padding: 10px 17px;
+    background: var(--cream); color: var(--ink); font: 700 15px/1.2 var(--ui);
+    cursor: pointer; transition: transform .18s;
+}
+.groovy-btn.primary { color: #fff; background: var(--ink); padding: 12px 18px; }
+.groovy-btn:hover { transform: translateY(-2px); }
+.groovy-btn:active { transform: translateY(1px); }
+.groovy-google { cursor: pointer; font: 600 13px/1.4 var(--ui); text-decoration: underline; text-underline-offset: 3px; margin-top: 20px; }
+.groovy-hero {
+    min-height: min(570px, 70vh);
+    display: grid; grid-template-columns: 1.05fr 1fr; align-items: center;
+    gap: 20px; position: relative; isolation: isolate; overflow: hidden;
+    background: var(--cream); border: 2px solid var(--ink); border-radius: 26px;
+    padding: clamp(20px, 5vw, 72px);
+    box-shadow: 5px 6px var(--ink);
+}
+.groovy-intro { min-width: 0; }
+.groovy-kicker { display: flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; font-size: 12px; }
+.groovy-kicker .lucide { width: 19px; }
+.groovy-intro h1 { margin: 13px 0 15px; font: 400 clamp(3.3rem, 8vw, 7.55rem)/.94 var(--display); letter-spacing: -.06em; }
+.groovy-intro h1 span { display: block; color: var(--orange); -webkit-text-stroke: 1.4px var(--ink); text-shadow: 4px 5px var(--ink); }
+.groovy-intro h1 + p { font-weight: 600; font-size: clamp(15px, 2vw, 18px); line-height: 1.55; max-width: 34ch; margin-bottom: 22px; }
+.groovy-art { position: relative; display: grid; place-items: center; aspect-ratio: 1; }
+.groovy-art::before {
+    content: ""; position: absolute; inset: 8%; z-index: -1;
+    border-radius: 48% 52% 61% 39% / 46% 47% 53% 54%;
+    background: radial-gradient(rgb(18 18 18 / 12%) .7px, transparent 1px) 0 0 / 6px 6px, var(--gold);
+    transform: rotate(-12deg);
+}
+.groovy-art img { width: 100%; max-width: 535px; height: auto; }
+.groovy-stamp {
+    position: absolute; right: 1%; bottom: 5%; width: clamp(76px, 12vw, 122px); aspect-ratio: 1;
+    display: grid; place-items: center; text-align: center;
+    border: 2px dashed var(--cream); border-radius: 50%; outline: 3px solid var(--ink);
+    color: var(--cream); background: var(--ink); font: 700 clamp(10px, 1.4vw, 15px)/1.2 var(--ui);
+    letter-spacing: .03em; transform: rotate(10deg);
+}
+.groovy-stations { scroll-margin-top: 16px; padding-top: 27px; }
+.groovy-stations h2 { font: 400 clamp(1.4rem, 3vw, 2rem)/1.2 var(--display); margin-bottom: 12px; }
+.groovy-station-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
+.groovy-station-list article { display: flex; align-items: flex-start; gap: 11px; border: 2px solid var(--ink); border-radius: 16px; padding: 15px; background: var(--mint); }
+.groovy-station-list .lucide { flex-shrink: 0; }
+.groovy-station-list h3 { font-size: 17px; }
+.groovy-station-list p { margin-top: 4px; }
+
+.groovy-public .retro-monitor:not(.arcade-theme) { background: var(--cream); color: var(--ink); }
+.groovy-public .retro-monitor::after { display: none; }
+.groovy-public .retro-monitor:not(.arcade-theme) :is(.monitor-header, .monitor-footer) { background: var(--gold); border-color: var(--ink); }
+.groovy-public .retro-monitor:not(.arcade-theme) :is(.monitor-title, .retro-h2) { font-family: var(--display); color: var(--ink); }
+.groovy-public .retro-monitor:not(.arcade-theme) :is(.monitor-body, .retro-p) { font-family: var(--ui); color: var(--ink); }
+
+.groovy-workshop { width: 100%; height: 100dvh; padding: clamp(8px, 1.8vw, 24px); }
+.groovy-workshop .retro-monitor {
+    height: 100%; width: 100%; max-width: 1400px; border: 2px solid var(--ink);
+    border-radius: 22px; font: 500 15px/1.4 var(--ui); background: var(--cream) !important;
+    box-shadow: 4px 5px var(--ink);
+}
+.groovy-workshop .arcade-theme .monitor-header {
+    padding: 10px clamp(10px, 3vw, 28px); background: var(--gold) !important; border-bottom: 2px solid var(--ink) !important;
+}
+.groovy-workshop .monitor-title { display: block !important; font: 400 clamp(1.3rem, 3.2vw, 2.2rem)/1.1 var(--display); }
+.groovy-workshop .monitor-subtitle { font: 700 12px/1.2 var(--ui); text-align: right; }
+.groovy-workshop .arcade-theme .btn-monitor-back {
+    background: var(--ink) !important; border: 1px solid var(--ink) !important; border-radius: 999px; box-shadow: none !important;
+}
+.groovy-workshop .arcade-theme .monitor-body { background: var(--cream); }
+.groovy-workshop .arcade-selection-layout { background: var(--cream); gap: 14px; padding: 14px; }
+.groovy-workshop .arcade-sidebar {
+    flex: 0 0 47%; min-width: 0; background: var(--cream); border: 2px solid var(--ink); border-radius: 18px;
+}
+.groovy-workshop :is(.arcade-sidebar-header, .arcade-sidebar-body, .arcade-sidebar-footer) { padding: 14px; }
+.groovy-workshop .arcade-sidebar-header { background: var(--mint); border-bottom: 2px solid var(--ink); }
+.groovy-workshop .arcade-sidebar-header h2 { font: 400 clamp(1.35rem, 3vw, 2rem)/1.1 var(--display); margin-bottom: 10px; }
+.template-search {
+    display: flex; align-items: center; gap: 8px; background: var(--cream);
+    border: 2px solid var(--ink); border-radius: 999px; padding: 6px 11px; margin-bottom: 10px;
+}
+.template-search .lucide { width: 18px; flex-shrink: 0; }
+.template-search input { width: 100%; min-width: 0; font: 600 14px/1.4 var(--ui); padding: 4px 0; }
+.template-search:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.template-search input:focus-visible { outline: none; }
+.groovy-workshop .arcade-filter-container { gap: 6px; flex-wrap: wrap; }
+.groovy-workshop .arcade-filter-btn {
+    font: 700 11px/1.25 var(--ui); box-shadow: none; border: 1px solid var(--ink); color: var(--ink); padding: 6px 10px;
+}
+.groovy-workshop .arcade-filter-btn.active { background: var(--ink); color: #fff; }
+.groovy-workshop .arcade-template-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.groovy-workshop .arcade-template-card {
+    aspect-ratio: auto; gap: 4px; padding: 6px 5px; border: 1.5px solid var(--ink); border-radius: 12px;
+    box-shadow: 2px 2px var(--ink); color: var(--ink); background: #fffdf7; flex-direction: column;
+}
+.groovy-workshop .arcade-template-card[aria-pressed=true] { background: var(--gold); box-shadow: 3px 3px var(--ink); }
+.frame-thumb { display: grid; place-items: center; width: 100%; height: clamp(52px, 8vw, 118px); position: relative; overflow: hidden; border-radius: 6px; background: #1212120a; }
+.frame-thumb img { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: contain; }
+.frame-name { min-width: 0; max-width: 100%; overflow-wrap: anywhere; font-size: 12px; font-weight: 700; line-height: 1.2; }
+.groovy-workshop .arcade-template-card .card-badge {
+    position: static; color: var(--ink); background: transparent; font: 600 10px/1 var(--ui); padding: 2px;
+}
+.groovy-workshop .arcade-empty-grid { font: 600 14px/1.5 var(--ui); }
+.groovy-workshop .arcade-sidebar-footer { background: var(--mint); border-top: 2px solid var(--ink); }
+.groovy-workshop .arcade-btn-confirm { font: 700 15px/1.2 var(--ui); color: #fff; background: var(--ink); border: 0; box-shadow: none; padding: 10px 13px; }
+.groovy-workshop .arcade-preview-area {
+    border: 2px solid var(--ink); border-radius: 18px; box-shadow: none;
+    background: radial-gradient(#12121218 1px, transparent 1px) 0 0 / 9px 9px, var(--gold);
+}
+.groovy-workshop .arcade-preview-container {
+    border: 2px solid var(--ink); border-radius: 15px; background: var(--cream);
+    max-width: 100%; height: min(100%, 520px); width: min(100%, 350px); aspect-ratio: auto; padding: 12px; box-shadow: 4px 4px var(--ink);
+}
+.groovy-workshop .arcade-preview-empty { animation: none; display: grid; place-items: center; }
+.groovy-workshop .arcade-preview-empty .lucide { width: 34px; height: 34px; }
+.groovy-workshop .arcade-preview-empty .pick-text { font: 700 14px/1.35 var(--ui); max-width: 20ch; }
+.groovy-workshop .template-info-badge { font: 700 11px/1.3 var(--ui); }
+.groovy-workshop :is(.arcade-cam-box,.arcade-inv-box) { background: var(--cream); border: 2px solid var(--ink); box-shadow: 3px 3px var(--ink); }
+.groovy-workshop .arcade-inv-header { background: var(--ink); }
+.groovy-workshop .arcade-cam-placeholder { color: var(--cream); background: var(--ink); text-align: center; }
+.groovy-workshop .arcade-action-btn { font: 700 14px/1.25 var(--ui); border: 2px solid var(--ink); box-shadow: 3px 3px var(--ink); border-radius: 999px; padding: 10px 15px; }
+.groovy-workshop #btn-upload-photo { color: var(--ink); background: var(--mint); }
+.groovy-workshop .arcade-bottom-actions { gap: 10px; flex-wrap: wrap; }
+.photo-status { text-align: center; font-size: 13px; font-weight: 700; margin: 7px 0 0; }
+.photo-status:empty { display: none; }
+
+@media (max-width: 700px) {
+    .groovy-nav nav { order: 1; width: 100%; }
+    .groovy-nav nav a { font-size: 13px; }
+    .groovy-nav .nav-cta { font-size: 13px; padding: 8px 12px; }
+    .groovy-hero { grid-template-columns: 1fr; gap: 8px; padding: 20px; }
+    .groovy-intro h1 { margin-top: 12px; }
+    .groovy-intro h1 span { display: inline-block; }
+    .groovy-art { width: min(100%, 325px); margin: 0 auto; }
+}
+@media (max-width: 760px), (orientation: portrait) {
+    .groovy-workshop .arcade-selection-layout { flex-direction: column; padding: 8px; gap: 8px; overflow: auto; }
+    .groovy-workshop .arcade-sidebar { flex: none; width: 100%; }
+    .groovy-workshop .arcade-preview-area { flex: 0 0 220px; width: 100%; padding: 12px; min-height: 220px; }
+    .groovy-workshop .arcade-preview-container { height: 100%; }
+    .groovy-workshop .arcade-template-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .groovy-workshop :is(.arcade-sidebar-header, .arcade-sidebar-body, .arcade-sidebar-footer) { padding: 9px; }
+    .groovy-workshop .arcade-pg-layout { padding: 8px; }
+    .groovy-workshop .arcade-cam-header { left: 6px; right: 6px; top: 7px; }
+    .groovy-workshop .arcade-cam-controls { flex-wrap: wrap; gap: 4px; }
+    .groovy-workshop .arcade-cam-btn { font: 700 10px/1 var(--ui); padding: 4px; }
+    .groovy-workshop .arcade-action-btn { padding: 8px 10px; font-size: 12px; }
+    .groovy-workshop .photo-status { position: fixed; z-index: 51; left: 22px; right: 22px; bottom: 123px; padding: 6px 8px; border-radius: 8px; background: var(--cream); }
+    .groovy-workshop .arcade-action-btn { font-size: 12px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .groovy-public .retro-monitor, .groovy-public .groovy-btn { animation: none; transition: none; }
+}
+
+.groovy-workshop .final-filter-btn span { font: 700 10px/1.2 var(--ui); }
+.groovy-workshop #btn-final-download { background: var(--ink) !important; color: #fff !important; }
+.groovy-workshop #btn-end-game { background: var(--orange) !important; color: var(--ink) !important; }

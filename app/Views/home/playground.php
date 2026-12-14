@@ -3,29 +3,26 @@
 require APPROOT . '/Views/layouts/header.php';
 ?>
 
-<!-- Cozy Diamond Pattern Background -->
-<div class="bg-grid-overlay"></div>
-
-<div class="retro-monitor-container">
+<div class="retro-monitor-container groovy-workshop">
     <div class="retro-monitor powering-on arcade-theme arcade-theme-hide-scanlines">
         <!-- Monitor Header -->
         <div class="monitor-header" style="display: flex; align-items: center; justify-content: space-between;">
             <div style="display: flex; align-items: center; gap: 20px;">
-                <a href="<?= BASEURL; ?>/" class="btn-monitor-back page-link" data-sound="select">
+                <a href="<?= BASEURL; ?>/" class="btn-monitor-back page-link" aria-label="Kembali" data-sound="select">
                     <i data-lucide="arrow-left" style="width: 24px; height: 24px;"></i>
                 </a>
-                <h1 class="monitor-title" style="margin: 0;">MOBOOTH PLAYGROUND</h1>
+                <h1 class="monitor-title" style="margin: 0;">Studio foto</h1>
             </div>
             <span class="monitor-subtitle">
                 <?php 
                     if (isset($_SESSION['player_name'])) {
                         if (strtolower($_SESSION['player_type'] ?? '') === 'guest') {
-                            echo "HAY BRUHH, SIAP MULAI GAME?";
+                            echo "Mode tamu";
                         } else {
-                            echo "HALLO " . strtoupper(htmlspecialchars($_SESSION['player_name'])) . ", SIAP MULAI GAME?";
+                            echo "Halo " . htmlspecialchars($_SESSION['player_name']);
                         }
                     } else {
-                        echo "MODE: FREE / PUBLIC";
+                        echo "Mode tamu";
                     }
                 ?>
             </span>
@@ -56,10 +53,15 @@ require APPROOT . '/Views/layouts/header.php';
                     
                     <!-- Category Filter Area -->
                     <div class="arcade-sidebar-header">
-                        <div class="arcade-filter-container">
-                            <button class="arcade-filter-btn active" data-filter="all">ALL</button>
+                        <h2>Pilih bingkai</h2>
+                        <label class="template-search" for="frame-search">
+                            <i data-lucide="search" aria-hidden="true"></i>
+                            <input id="frame-search" type="search" aria-label="Cari bingkai" placeholder="Cari nama bingkai">
+                        </label>
+                        <div class="arcade-filter-container" aria-label="Jenis bingkai">
+                            <button type="button" class="arcade-filter-btn active" data-filter="all" aria-pressed="true">Semua</button>
                             <?php foreach ($categories as $cat): ?>
-                                <button class="arcade-filter-btn" data-filter="<?= $cat ?>"><?= $cat ?></button>
+                                <button type="button" class="arcade-filter-btn" data-filter="<?= $cat ?>" aria-pressed="false"><?= $cat ?></button>
                             <?php endforeach; ?>
                         </div>
                     </div>
@@ -77,7 +79,7 @@ require APPROOT . '/Views/layouts/header.php';
                                         }
                                         $catValue = strtoupper(htmlspecialchars($t['layout_type'] ?? ''));
                                     ?>
-                                        <div class="arcade-template-card template-card" 
+                                        <button type="button" class="arcade-template-card template-card" aria-pressed="false"
                                              data-id="<?= $t['id'] ?>" 
                                              data-category="<?= $catValue ?>"
                                              data-slots="<?= htmlspecialchars($t['slots'] ?? 3) ?>" 
@@ -87,40 +89,28 @@ require APPROOT . '/Views/layouts/header.php';
                                              data-height="<?= htmlspecialchars($t['height'] ?? 600) ?>"
                                              data-frame-coords="<?= htmlspecialchars($t['frame_coordinates'] ?? '[]') ?>">
                                             
-                                            <?php 
-                                                // Cute video game icons & playful colors
-                                                $icons = ['gamepad-2', 'ghost', 'heart', 'star', 'sword', 'sparkles', 'bomb', 'skull'];
-                                                $colors = ['#ec4899', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444'];
-                                                
-                                                $iconIndex = $t['id'] % count($icons);
-                                                $colorIndex = $t['id'] % count($colors);
-                                                
-                                                $iconName = $icons[$iconIndex];
-                                                $iconColor = $colors[$colorIndex];
-                                            ?>
-                                            
-                                            <i data-lucide="<?= $iconName ?>" style="color: <?= $iconColor ?>;" class="thumb-icon" data-basecolor="<?= $iconColor ?>"></i>
-                                            
-                                            <!-- Badge -->
-                                            <div class="card-badge">
-                                                <?= htmlspecialchars($t['slots']) ?>P
-                                            </div>
-                                        </div>
+                                            <span class="frame-thumb">
+                                                <?php if ($imgUrl): ?>
+                                                    <img src="<?= htmlspecialchars($imgUrl) ?>" alt="" loading="lazy">
+                                                <?php else: ?>
+                                                    <i data-lucide="images" aria-hidden="true"></i>
+                                                <?php endif; ?>
+                                            </span>
+                                            <span class="frame-name"><?= htmlspecialchars($t['name']) ?></span>
+                                            <span class="card-badge"><?= (int) $t['slots'] ?> foto</span>
+                                        </button>
                                     <?php endif; ?>
                                 <?php endforeach; ?>
-                            <?php else: ?>
-                                <div class="arcade-empty-grid">
-                                    <p>NO FRAMES FOUND.</p>
-                                </div>
                             <?php endif; ?>
                         </div>
+                        <p id="frame-empty" class="arcade-empty-grid" role="status" hidden>Tidak ada bingkai yang cocok.</p>
                     </div>
 
                     <!-- Action Button Area -->
                     <div class="arcade-sidebar-footer">
                         <button type="button" id="btn-confirm-template" class="arcade-btn-confirm" disabled>
-                            <span>USE THIS FRAME</span>
-                            <span>►</span>
+                            <span>Gunakan bingkai</span>
+                            <span aria-hidden="true">&#8594;</span>
                         </button>
                     </div>
                 </div>
@@ -128,8 +118,6 @@ require APPROOT . '/Views/layouts/header.php';
                 <!-- Right: Large Preview Area -->
                 <div class="arcade-preview-area">
                     <div class="arcade-preview-container">
-                        <!-- Mock Clipboard Clip -->
-                        <div class="arcade-clipboard-clip"></div>
 
                         <!-- Canvas-style preview exactly like the editor -->
                         <div id="template-canvas-wrapper" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; position:relative;">
@@ -142,8 +130,8 @@ require APPROOT . '/Views/layouts/header.php';
 
                             <!-- Empty state -->
                             <div id="template-preview-empty" class="arcade-preview-empty">
-                                <p class="q-marks">? ? ?</p>
-                                <p class="pick-text">PICK A FRAME</p>
+                                <i data-lucide="images" aria-hidden="true"></i>
+                                <p class="pick-text">Pilih bingkai untuk melihat pratinjau.</p>
                             </div>
                         </div>
 
@@ -241,7 +229,7 @@ require APPROOT . '/Views/layouts/header.php';
                             <div id="shutter-flash" class="arcade-shutter-flash"></div>
                             <div id="camera-placeholder" class="arcade-cam-placeholder">
                                 <i data-lucide="camera-off" style="width: 56px; height: 56px; opacity:0.6; margin-bottom:16px;"></i>
-                                <p style="font-size:0.7rem; font-weight:700;">KAMERA BELUM AKTIF</p>
+                                <p>Kamera belum aktif</p>
                             </div>
                             <div class="arcade-crosshair"></div>
                         </div>
@@ -271,6 +259,7 @@ require APPROOT . '/Views/layouts/header.php';
                 </div>
             
                 <!-- Bottom Actions -->
+                <p id="photo-status" class="photo-status" role="status"></p>
                 <div class="arcade-bottom-actions">
                     <select id="layout-select" style="display: none;">
                         <option value="3">3</option>
@@ -286,16 +275,16 @@ require APPROOT . '/Views/layouts/header.php';
 
             
                     <button id="btn-start-camera" class="arcade-action-btn" style="background-color: #facc15; color: #1f2937;">
-                        <i data-lucide="power" style="width:24px;height:24px;"></i> START KAMERA
+                        <i data-lucide="power" style="width:24px;height:24px;"></i> Nyalakan kamera
                     </button>
                     
-                    <button id="btn-upload-photo" class="arcade-action-btn" style="background-color: #ef4444; color: #fff; display:none;">
-                        <i data-lucide="upload" style="width:24px;height:24px;"></i> UPLOAD
+                    <button id="btn-upload-photo" class="arcade-action-btn">
+                        <i data-lucide="upload" style="width:24px;height:24px;"></i> Unggah foto
                     </button>
                     <input type="file" id="upload-file-input" accept="image/*" multiple style="display: none;">
                     
                     <button id="btn-take-photo" class="arcade-action-btn" style="background-color: #facc15; color: #1f2937; display:none;">
-                        <i data-lucide="aperture" style="width:24px;height:24px;"></i> CAPTURE
+                        <i data-lucide="aperture" style="width:24px;height:24px;"></i> Ambil foto
                     </button>
                 </div>
         </div>
@@ -958,19 +947,34 @@ document.addEventListener('DOMContentLoaded', () => {
         try { sessionStorage.setItem(SS_LIVE_PHOTOS, JSON.stringify(capturedLivePhotos)); } catch(e) {}
     }
 
-    // Filtering logic
     const filterBtns = document.querySelectorAll('.arcade-filter-btn');
+    const frameSearch = document.getElementById('frame-search');
+    const frameEmpty = document.getElementById('frame-empty');
+    const photoStatus = document.getElementById('photo-status');
+    let activeCategory = 'all';
+
+    function filterFrames() {
+        const query = frameSearch.value.trim().toLocaleLowerCase('id');
+        let visibleCount = 0;
+        templateCards.forEach(card => {
+            const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+            card.hidden = !matchesCategory || !card.dataset.name.toLocaleLowerCase('id').includes(query);
+            if (!card.hidden) visibleCount++;
+        });
+        frameEmpty.hidden = visibleCount > 0;
+    }
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            playRetroSound('select');
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            const filterValue = btn.getAttribute('data-filter');
-            templateCards.forEach(card => {
-                card.style.display = (filterValue === 'all' || card.getAttribute('data-category') === filterValue) ? 'flex' : 'none';
+            activeCategory = btn.dataset.filter;
+            filterBtns.forEach(item => {
+                item.classList.toggle('active', item === btn);
+                item.setAttribute('aria-pressed', String(item === btn));
             });
+            filterFrames();
         });
     });
+    frameSearch.addEventListener('input', filterFrames);
+    filterFrames();
 
     let stream = null;
     let capturedImages = [];
@@ -1030,7 +1034,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (infoBadge) {
-                infoBadge.textContent = slots + ' PHOTO SLOTS';
+                infoBadge.textContent = slots + ' slot foto';
                 infoBadge.style.display = 'block';
                 infoBadge.style.animation = 'none';
                 void infoBadge.offsetWidth;
@@ -1050,18 +1054,8 @@ document.addEventListener('DOMContentLoaded', () => {
         card.addEventListener('click', () => {
             playRetroSound('select');
             
-            templateCards.forEach(c => {
-                c.style.borderColor = '#1f2937';
-                c.style.background = '#ffffff';
-                const icon = c.querySelector('.thumb-icon');
-                if(icon) icon.style.color = '#94a3b8';
-            });
-            
-            card.style.borderColor = '#1f2937';
-            card.style.background = '#ef4444';
-            const selIcon = card.querySelector('.thumb-icon');
-            if(selIcon) selIcon.style.color = '#ffffff';
-            
+            templateCards.forEach(item => item.setAttribute('aria-pressed', String(item === card)));
+
             const slots = card.getAttribute('data-slots');
             selectedTemplateUrl = card.getAttribute('data-image');
             const frameCoords = card.getAttribute('data-frame-coords');
@@ -1091,7 +1085,7 @@ document.addEventListener('DOMContentLoaded', () => {
         playgroundLayout.style.display = 'flex';
         renderPreviewPlaceholders();
         if (shotTotal) shotTotal.textContent = layoutSelect.value;
-        if (btnStartCamera) setTimeout(() => btnStartCamera.click(), 100);
+
     });
 
     function updateSlotVisual(idx, dataUrl, element = null) {
@@ -1275,25 +1269,49 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    async function startCamera(facingMode = currentFacing) {
+    let cameraRequestPending = false;
+    async function startCamera(facingMode = currentFacing, forRetake = false) {
+        if (cameraRequestPending || (!forRetake && capturedImages.length >= Number(layoutSelect.value))) return false;
         playRetroSound('select');
-        if (stream) stream.getTracks().forEach(t => t.stop());
+        cameraRequestPending = true;
+        btnStartCamera.disabled = true;
+        photoStatus.textContent = '';
+        if (stream) {
+            stream.getTracks().forEach(track => track.stop());
+            stream = null;
+        }
+        video.srcObject = null;
+        btnTakePhoto.style.display = 'none';
+        cameraPlaceholder.style.display = '';
+        if (camLiveBadge) camLiveBadge.style.display = 'none';
         try {
-            stream = await navigator.mediaDevices.getUserMedia({
+            if (!navigator.mediaDevices?.getUserMedia) throw new Error('Camera unavailable');
+            const nextStream = await navigator.mediaDevices.getUserMedia({
                 video: { width: 640, height: 480, facingMode },
                 audio: false
             });
+            if (sessionStorage.getItem(SS_STEP) !== 'camera' || (!forRetake && capturedImages.length >= Number(layoutSelect.value))) {
+                nextStream.getTracks().forEach(track => track.stop());
+                return false;
+            }
+            stream = nextStream;
             currentFacing = facingMode;
             video.srcObject = stream;
             video.style.transform = isMirrored ? 'scaleX(-1)' : 'scaleX(1)';
             cameraPlaceholder.style.display = 'none';
             btnStartCamera.style.display = 'none';
-            btnTakePhoto.style.display = 'inline-flex';
-            const btnUploadPhoto = document.getElementById('btn-upload-photo');
-            if (btnUploadPhoto) btnUploadPhoto.style.display = 'inline-flex';
+            if (capturedImages.length < Number(layoutSelect.value)) btnTakePhoto.style.display = 'inline-flex';
             if (camLiveBadge) camLiveBadge.style.display = isLiveRecording ? 'flex' : 'none';
-        } catch (err) {
-            alert('Gagal mengakses kamera: ' + err.message);
+            return true;
+        } catch {
+            if (sessionStorage.getItem(SS_STEP) === 'camera') {
+                if (!forRetake) btnStartCamera.style.display = '';
+                photoStatus.textContent = 'Kamera tidak bisa dibuka. Periksa izin kamera atau pilih Unggah foto.';
+            }
+            return false;
+        } finally {
+            cameraRequestPending = false;
+            btnStartCamera.disabled = false;
         }
     }
 
@@ -1453,12 +1471,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (btnUploadPhoto) btnUploadPhoto.style.display = 'none';
             if (actionPanel) actionPanel.style.display = 'flex';
             if (camShotCounter) camShotCounter.style.display = 'none';
-            // Auto-open inventory so user sees photos
-            if (invBox && window.matchMedia('(max-width: 900px), (orientation: portrait)').matches) {
-                invBox.classList.add('sheet-open');
-                if (bottomActions) bottomActions.style.display = 'none';
-                setTimeout(() => { renderPreviewPlaceholders(); }, 350);
-            }
+            btnStartCamera.style.display = 'none';
+            if (invBox) invBox.classList.remove('sheet-open');
+            if (bottomActions) bottomActions.style.display = 'flex';
         }
     }
 
@@ -1472,54 +1487,56 @@ document.addEventListener('DOMContentLoaded', () => {
             uploadFileInput.click();
         });
         
-        uploadFileInput.addEventListener('change', async (e) => {
-            const files = Array.from(e.target.files);
-            if (!files.length) return;
-            
-            const photoCount = parseInt(layoutSelect.value);
+        uploadFileInput.addEventListener('change', async () => {
+            const files = Array.from(uploadFileInput.files);
+            uploadFileInput.value = '';
+            if (!files.length || isCapturing) return;
+            isCapturing = true;
+            btnUploadPhoto.disabled = true;
+            btnTakePhoto.disabled = true;
+            photoStatus.textContent = '';
+            const photoCount = Number(layoutSelect.value);
             const remainingSlots = photoCount - capturedImages.length;
-            const filesToProcess = files.slice(0, remainingSlots);
-            
-            for (let i = 0; i < filesToProcess.length; i++) {
-                const file = filesToProcess[i];
-                const dataUrl = await new Promise((resolve) => {
-                    const reader = new FileReader();
-                    reader.onload = (e) => resolve(e.target.result);
-                    reader.readAsDataURL(file);
-                });
-                
-                // Draw to 640x480 canvas for consistency
-                const img = new Image();
-                img.src = dataUrl;
-                await new Promise(r => img.onload = r);
-                
-                const tempCanvas = document.createElement('canvas');
-                tempCanvas.width = 640;
-                tempCanvas.height = 480;
-                const tempCtx = tempCanvas.getContext('2d');
-                
-                // Cover behavior
-                const ratio = Math.max(640 / img.width, 480 / img.height);
-                const drawW = img.width * ratio;
-                const drawH = img.height * ratio;
-                const drawX = (640 - drawW) / 2;
-                const drawY = (480 - drawH) / 2;
-                tempCtx.drawImage(img, drawX, drawY, drawW, drawH);
-                
-                const finalDataUrl = tempCanvas.toDataURL('image/jpeg');
-                const step = capturedImages.length;
-                capturedImages.push(finalDataUrl);
+            let invalid = 0;
+
+            try {
+                for (const file of files.slice(0, remainingSlots)) {
+                    const url = URL.createObjectURL(file);
+                    try {
+                        const img = new Image();
+                        img.src = url;
+                        await img.decode();
+                        if (sessionStorage.getItem(SS_STEP) !== 'camera') return;
+                        const canvas = document.createElement('canvas');
+                        canvas.width = 640;
+                        canvas.height = 480;
+                        const ratio = Math.max(canvas.width / img.width, canvas.height / img.height);
+                        const width = img.width * ratio;
+                        const height = img.height * ratio;
+                        canvas.getContext('2d').drawImage(img, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
+                        const dataUrl = canvas.toDataURL('image/jpeg');
+                        const step = capturedImages.length;
+                        capturedImages.push(dataUrl);
+                        capturedLivePhotos[step] = null;
+                        if (invShotCurrent) invShotCurrent.textContent = step + 1;
+                        updateSlotVisual(step, dataUrl);
+                    } catch {
+                        invalid++;
+                    } finally {
+                        URL.revokeObjectURL(url);
+                    }
+                }
                 saveImages();
-                
-                capturedLivePhotos[step] = null;
                 saveLivePhotos();
-                
-                if (invShotCurrent) invShotCurrent.textContent = step + 1;
-                
-                updateSlotVisual(step, finalDataUrl);
+                photoStatus.textContent = invalid
+                    ? invalid + ' foto tidak bisa dibaca. Pilih file gambar yang valid.'
+                    : capturedImages.length + ' dari ' + photoCount + ' foto siap.';
+            } finally {
+                isCapturing = false;
+                btnUploadPhoto.disabled = false;
+                btnTakePhoto.disabled = false;
+                if (sessionStorage.getItem(SS_STEP) === 'camera') finishSequence();
             }
-            uploadFileInput.value = ''; // Reset
-            finishSequence();
         });
     }
 
@@ -1557,7 +1574,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Make sure camera is active before retake
             const videoEl = document.getElementById('webcam');
             if (!stream || !videoEl || !videoEl.srcObject) {
-                await startCamera();
+                if (!await startCamera(currentFacing, true)) return;
                 // wait for video to be ready
                 await new Promise(r => {
                     if (videoEl.readyState >= 2) return r();
@@ -2426,22 +2443,28 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function downloadStrip() {
+    async function downloadStrip() {
         const finalCanvas = document.getElementById('final-strip-canvas');
         if (!finalCanvas) return;
-        
-        // Ensure we draw the static strip, not live animation frame
-        const prevFrameIdx = liveAnimationFrameIndex;
+
+        await preloadImagesForCanvas();
+        const currentFrame = liveAnimationFrameIndex;
         liveAnimationFrameIndex = -1;
         fastRebuildFinalCanvas();
-
-        const link = document.createElement('a');
-        link.download = `mobooth-strip-${Date.now()}.png`;
-        link.href = finalCanvas.toDataURL('image/png');
-        link.click();
-
-        liveAnimationFrameIndex = prevFrameIdx;
+        const png = new Promise(resolve => finalCanvas.toBlob(resolve, 'image/png'));
+        liveAnimationFrameIndex = currentFrame;
         fastRebuildFinalCanvas();
+
+        const blob = await png;
+        if (!blob) return;
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        link.download = 'mobooth-strip-' + Date.now() + '.png';
+        link.href = url;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
     }
 
     // Modal and Button Event Listeners
@@ -2532,7 +2555,7 @@ document.addEventListener('DOMContentLoaded', () => {
             templateSelectionLayout.style.display = 'none';
             playgroundLayout.style.display = 'flex';
             renderPreviewPlaceholders();
-            if (btnStartCamera) setTimeout(() => btnStartCamera.click(), 100);
+            finishSequence();
         }
     }
 
@@ -2574,7 +2597,16 @@ document.addEventListener('DOMContentLoaded', () => {
                     btnConfirm.style.filter = 'grayscale(1)';
                     btnConfirm.style.cursor = 'not-allowed';
                 }
-                document.querySelectorAll('.template-card.active').forEach(c => c.classList.remove('active'));
+                templateCards.forEach(card => card.setAttribute('aria-pressed', 'false'));
+                photoStatus.textContent = '';
+                btnStartCamera.style.display = '';
+                btnTakePhoto.style.display = 'none';
+                btnUploadPhoto.style.display = '';
+                cameraPlaceholder.style.display = '';
+                if (actionPanel) actionPanel.style.display = 'none';
+                if (camLiveBadge) camLiveBadge.style.display = 'none';
+                if (invBox) invBox.classList.remove('sheet-open');
+                if (bottomActions) bottomActions.style.display = 'flex';
                 
                 const cvsPaper = document.getElementById('template-canvas-paper');
                 const prevEmpty = document.getElementById('template-preview-empty');

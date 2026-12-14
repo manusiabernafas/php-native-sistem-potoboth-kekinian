@@ -1,3 +1,4 @@
+<?php $groovyPublic = in_array('home', (array) ($css ?? []), true); ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -22,7 +23,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
     
     <!-- Core External CSS Files (No inline styles, no mixed code) -->
-    <link rel="stylesheet" href="<?= BASEURL; ?>/assets/css/variables.css">
     <link rel="stylesheet" href="<?= BASEURL; ?>/assets/css/variables.css?v=<?= time(); ?>">
     <link rel="stylesheet" href="<?= BASEURL; ?>/assets/css/main.css?v=<?= time(); ?>">
     <link rel="stylesheet" href="<?= BASEURL; ?>/assets/css/components.css?v=<?= time(); ?>">
@@ -35,8 +35,13 @@
     <?php elseif (isset($css)): ?>
         <link rel="stylesheet" href="<?= BASEURL; ?>/assets/css/<?= $css; ?>.css?v=<?= time(); ?>">
     <?php endif; ?>
+    <?php if ($groovyPublic): ?>
+        <meta name="theme-color" content="#F7C627">
+        <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="<?= BASEURL; ?>/assets/css/groovy.css?v=1">
+    <?php endif; ?>
     <script>
         window.BASEURL = '<?= BASEURL; ?>';
     </script>
 </head>
-<body>
+<body<?= $groovyPublic ? ' class="groovy-public"' : '' ?>>
